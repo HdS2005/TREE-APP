@@ -75,13 +75,13 @@ const SignupForm = () => {
 
   return (
     <Form {...form}>
-      <div className="sm:w-420 flex-center flex-col">
+      <div className="w-full max-w-[420px] flex-center flex-col">
         <Logo />
 
         <h2 className="h3-bold md:h2-bold pt-5 sm:pt-12">
           Create a new account
         </h2>
-        <p className="text-light-3 small-medium md:base-regular mt-2">
+        <p className="text-green-950 small-medium md:base-regular mt-2 text-center">
           Create your NewTree account and start logging the trees you plant
         </p>
 
@@ -158,7 +158,7 @@ const SignupForm = () => {
             Already have an account?
             <Link
               to="/sign-in"
-              className="text-primary-500 text-small-semibold ml-1">
+              className="text-green-900 underline text-small-semibold ml-1">
               Log in
             </Link>
           </p>

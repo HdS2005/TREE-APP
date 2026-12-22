@@ -24,21 +24,21 @@ const Home = () => {
   const rankedCreators = creators?.documents ?? [];
 
   return (
-    <div className="flex flex-col md:flex-row p-4 bg-teal-100">
-      <div className="flex-1 mb-4 md:mb-0 md:mr-4 bg-white p-6 rounded-lg shadow-lg">
+    <div className="flex flex-col md:flex-row p-2 sm:p-4 bg-teal-100">
+      <div className="flex-1 min-w-0 mb-4 md:mb-0 md:mr-4 bg-white p-3 sm:p-6 rounded-lg shadow-lg">
         <div className="mb-6 text-center">
-          <h2 className="text-3xl font-bold text-primary">🌳 HOME 🌱</h2>
+          <h2 className="text-2xl sm:text-3xl font-bold text-primary">🌳 HOME 🌱</h2>
           <img
             src="/assets/images/image.png" // Path to your image
             alt="Description of the photo"
-            className="mx-auto mt-4 max-w-full h-auto rounded-lg shadow-xl"
+            className="mx-auto mt-3 w-full max-h-40 sm:max-h-none object-cover object-bottom rounded-lg shadow-xl"
           />
         </div>
         <ObjectiveCard />
         <div className="relative mb-8 mt-6 md:mb-12 text-center">
           <div className="flex items-center justify-between">
             <hr className="flex-1 border-t-2 border-primary" />
-            <h2 className="mx-4 text-3xl font-bold text-primary">🌳 TRENDING 🌱</h2>
+            <h2 className="mx-3 text-xl sm:text-3xl font-bold text-primary whitespace-nowrap">🌳 TRENDING 🌱</h2>
             <hr className="flex-1 border-t-2 border-primary" />
           </div>
         </div>
@@ -61,14 +61,14 @@ const Home = () => {
         )}
       </div>
 
-      <div className="w-full md:w-1/4 bg-white p-6 rounded-lg shadow-lg">
-        <h3 className="text-2xl font-bold text-primary mb-4 text-center">LEADERBOARD</h3>
+      <div className="w-full md:w-1/4 bg-white p-3 sm:p-6 rounded-lg shadow-lg">
+        <h3 className="text-xl sm:text-2xl font-bold text-primary mb-3 sm:mb-4 text-center">LEADERBOARD</h3>
         {isUserLoading && !creators ? (
           <Loader />
         ) : (
-          <ul className="grid grid-cols-1 gap-4 justify-items-center">
+          <ul className="grid grid-cols-1 gap-3 sm:gap-4 justify-items-center">
             {rankedCreators.map((creator: Doc, index: number) => (
-              <li key={creator.$id} className="w-full max-w-[300px]">
+              <li key={creator.$id} className="w-full sm:max-w-[300px]">
                 <UserCard
                   user={creator}
                   isFirst={index === 0}
